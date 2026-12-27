@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatiza Tu Negocio — Apps y sistemas para negocios hispanos</title>
+<meta name="description" content="Apps, sistemas de pedidos, citas y facturas a la medida para negocios hispanos. En español, con precios claros. Consulta gratis.">
+<!-- ================================================================
+  ANTES DE PUBLICAR — buscar "TODO-CONTACTO" y reemplazar:
+  1. (407) 555-0123  ->  tu número de Google Voice (en texto Y en href="tel:")
+  2. hola@automatizatunegocio.net  ->  tu correo real (en texto Y en href="mailto:")
+  3. El enlace del portafolio técnico (sección "Casos y proyectos")
+================================================================ -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6EF;
+    --bg-card:#FFFFFF;
+    --ink:#211D2B;
+    --ink-soft:#57506B;
+    --accent:#D9480F;
+    --accent-dark:#B23A0C;
+    --teal:#0E6B5C;
+    --teal-soft:#E3F2EE;
+    --line:rgba(33,29,43,.12);
+    --radius:18px;
+    --font-head:'Archivo',system-ui,sans-serif;
+    --font-body:'Inter',system-ui,sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:var(--font-head);line-height:1.12;letter-spacing:-.02em}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);display:grid;place-items:center;color:#fff;font-family:var(--font-head);font-weight:800;font-size:18px}
+  .brand-name{font-family:var(--font-head);font-weight:700;font-size:1.05rem}
+  .brand-name small{display:block;font-family:var(--font-body);font-weight:500;font-size:.68rem;color:var(--ink-soft);letter-spacing:.14em;text-transform:uppercase}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:var(--ink-soft);text-decoration:none;font-size:.95rem;font-weight:500}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;font-size:.98rem;border:none;cursor:pointer;transition:background .15s,transform .15s}
+  .btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+  .btn-ghost:hover{background:#fff;border-color:var(--ink)}
+  .btn-lg{padding:15px 30px;font-size:1.05rem}
+  @media(max-width:820px){.nav-links a:not(.btn){display:none}}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:84px 0 64px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+  .kicker{display:inline-flex;align-items:center;gap:8px;background:var(--teal-soft);color:var(--teal);font-weight:600;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:22px}
+  .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal)}
+  .hero h1{font-size:clamp(2.4rem,5.2vw,3.7rem);font-weight:800;margin-bottom:20px}
+  .hero h1 .hl{color:var(--accent)}
+  .hero p.lede{font-size:1.18rem;color:var(--ink-soft);max-width:34rem;margin-bottom:30px}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:34px}
+  .hero-card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:0 20px 50px -30px rgba(33,29,43,.35)}
+  .hero-card h3{font-size:1.02rem;margin-bottom:16px;color:var(--ink-soft);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+  .mini-line{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .mini-line:last-child{border-bottom:none}
+  .mini-line svg{flex:none;margin-top:2px}
+  .mini-line b{font-weight:600}
+  .price-chip{margin-left:auto;flex:none;background:var(--teal-soft);color:var(--teal);font-weight:700;font-size:.8rem;padding:3px 10px;border-radius:999px}
+
+  /* ---------- Trust strip ---------- */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+  .trust .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 38px;padding:16px 22px}
+  .trust span{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:500;color:var(--ink-soft)}
+  .trust svg{color:var(--teal)}
+
+  /* ---------- Sections ---------- */
+  section{padding:78px 0}
+  .sec-head{max-width:640px;margin-bottom:44px}
+  .sec-head h2{font-size:clamp(1.8rem,3.6vw,2.5rem);font-weight:800;margin-bottom:14px}
+  .sec-head p{color:var(--ink-soft);font-size:1.06rem}
+
+  /* ---------- Services ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  @media(max-width:760px){.svc-grid{grid-template-columns:1fr}}
+  .svc{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:transform .18s,box-shadow .18s}
+  .svc:hover{transform:translateY(-3px);box-shadow:0 24px 46px -30px rgba(33,29,43,.3)}
+  .svc-icon{width:48px;height:48px;border-radius:13px;background:var(--teal-soft);display:grid;place-items:center;margin-bottom:18px;color:var(--teal)}
+  .svc h3{font-size:1.25rem;margin-bottom:8px}
+  .svc p{color:var(--ink-soft);font-size:.97rem;margin-bottom:16px}
+  .svc ul{list-style:none;margin-bottom:18px}
+  .svc li{padding:5px 0 5px 26px;position:relative;font-size:.94rem;color:var(--ink-soft)}
+  .svc li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700}
+  .svc-price{font-family:var(--font-head);font-weight:700;font-size:1.05rem}
+  .svc-price small{font-family:var(--font-body);color:var(--ink-soft);font-weight:500;font-size:.82rem}
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:step}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;position:relative}
+  .step::before{counter-increment:step;content:counter(step);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;font-family:var(--font-head);font-weight:700;margin-bottom:16px}
+  .step h3{font-size:1.12rem;margin-bottom:8px}
+  .step p{color:var(--ink-soft);font-size:.95rem}
+
+  /* ---------- Work ---------- */
+  .work{background:#211D2B;color:#F4F1FA;border-radius:26px;padding:56px 48px}
+  @media(max-width:760px){.work{padding:38px 24px}}
+  .work h2{color:#fff}
+  .work .sec-head p{color:#B8B2C9}
+  .work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-bottom:26px}
+  @media(max-width:760px){.work-grid{grid-template-columns:1fr}}
+  .work-item{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:22px}
+  .work-item h3{font-size:1.05rem;margin-bottom:6px;color:#fff}
+  .work-item p{font-size:.92rem;color:#B8B2C9}
+  .work-item .tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#F7B267;background:rgba(247,178,103,.12);padding:4px 10px;border-radius:999px;margin-bottom:10px}
+  .work-link{display:inline-flex;align-items:center;gap:8px;color:#F7B267;text-decoration:none;font-weight:600;font-size:.98rem}
+  .work-link:hover{text-decoration:underline}
+
+  /* ---------- About ---------- */
+  .about{display:grid;grid-template-columns:200px 1fr;gap:40px;align-items:center}
+  @media(max-width:700px){.about{grid-template-columns:1fr;text-align:center}}
+  .avatar{width:200px;height:200px;border-radius:26px;background:linear-gradient(135deg,var(--accent),#F7B267);display:grid;place-items:center;font-family:var(--font-head);font-weight:800;font-size:3rem;color:#fff}
+  @media(max-width:700px){.avatar{margin:0 auto}}
+  .about h2{font-size:1.8rem;margin-bottom:12px}
+  .about p{color:var(--ink-soft);margin-bottom:12px;max-width:56ch}
+  .about .faith{font-size:.92rem;color:var(--teal);font-weight:600}
+
+  /* ---------- FAQ ---------- */
+  .faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+  .faq summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:600;font-size:1rem;display:flex;justify-content:space-between;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--font-head);font-size:1.4rem;color:var(--accent)}
+  .faq details[open] summary::after{content:"–"}
+  .faq details p{padding:0 22px 18px;color:var(--ink-soft);font-size:.95rem}
+
+  /* ---------- Final CTA ---------- */
+  .final{background:linear-gradient(135deg,var(--accent),#B23A0C);border-radius:26px;padding:60px 40px;text-align:center;color:#fff}
+  .final h2{font-size:clamp(1.9rem,4vw,2.6rem);color:#fff;margin-bottom:14px}
+  .final p{color:rgba(255,255,255,.85);margin-bottom:30px;max-width:40rem;margin-left:auto;margin-right:auto}
+  .final .btn{background:#fff;color:var(--accent-dark)}
+  .final .btn:hover{background:#FFF3EC}
+  .final .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+  .final .btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+  .final .contact-lines{margin-top:26px;font-size:1.05rem;font-weight:600}
+  .final .contact-lines a{color:#fff;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.4)}
+  .final .contact-lines span{margin:0 14px}
+
+  footer{padding:36px 0;color:var(--ink-soft);font-size:.88rem;text-align:center;border-top:1px solid var(--line);margin-top:70px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="brand-mark">A</span>
+      <span class="brand-name">Automatiza Tu Negocio<small>Apps · Sistemas · En español</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#servicios">Servicios</a>
+      <a href="#proceso">Cómo funciona</a>
+      <a href="#casos">Casos</a>
+      <a href="#preguntas">Preguntas</a>
+      <!-- TODO-CONTACTO 1: cambiar el número aquí y en el href -->
+      <a class="btn" href="tel:+14075550123">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.78.66 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.23a2 2 0 0 1 2.11-.45c.84.31 1.72.54 2.62.66A2 2 0 0 1 22 16.92z"/></svg>
+        (407) 555-0123
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker">Primera consulta gratis</span>
+      <h1>Automatiza tu negocio. <span class="hl">Te hablo en tu idioma.</span></h1>
+      <p class="lede">Construyo apps, sistemas de pedidos, citas y facturas a la medida para negocios hispanos. Sin tecnicismos, sin sorpresas: precio fijo por escrito antes de empezar.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-lg" href="tel:+14075550123">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.78.66 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.23a2 2 0 0 1 2.11-.45c.84.31 1.72.54 2.62.66A2 2 0 0 1 22 16.92z"/></svg>
+          Llámame ahora
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#servicios">Ver servicios ↓</a>
+      </div>
+      <p style="font-size:.92rem;color:var(--ink-soft)">También por correo: <a href="mailto:hola@automatizatunegocio.net" style="color:var(--accent);font-weight:600">hola@automatizatunegocio.net</a> <!-- TODO-CONTACTO 2 --></p>
+    </div>
+    <aside class="hero-card">
+      <h3>Lo que otros le cobran de más, yo le hago simple</h3>
+      <div class="mini-line">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <div><b>Sistema de pedidos en línea</b> para su restaurante o food truck</div>
+        <span class="price-chip">desde $495</span>
+      </div>
+      <div class="mini-line">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <div><b>Citas y reservas automáticas</b> para salones, barberías, consultorios</div>
+        <span class="price-chip">desde $395</span>
+      </div>
+      <div class="mini-line">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <div><b>Facturas y recibos automáticos</b> — adiós al Excel de cada noche</div>
+        <span class="price-chip">desde $395</span>
+      </div>
+      <div class="mini-line">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        <div><b>Página web profesional</b> con su menú, horario y ubicación</div>
+        <span class="price-chip">desde $295</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="wrap">
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Todo en español, sin bancos ni traductores</span>
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Precio fijo por escrito antes de empezar</span>
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Usted es dueño de su sistema y sus datos</span>
+    <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Soporte real con una persona, no un robot</span>
+  </div>
+</div>
+
+<!-- ================= SERVICIOS ================= -->
+<section id="servicios">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Servicios con precios claros</h2>
+      <p>Cada proyecto incluye: diseño a su medida, su propio dominio y hosting, capacitación en español para usted y sus empleados, y 30 días de ajustes gratis después de la entrega.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <h3>Pedidos en línea para restaurantes</h3>
+        <p>Sus clientes ordenan desde el teléfono y usted recibe el pedido al instante. Deje de perder órdenes por teléfono ocupado o mensajes sin contestar.</p>
+        <ul>
+          <li>Menú digital con fotos y precios</li>
+          <li>Pedidos por la web, llegan directo a su teléfono</li>
+          <li>Notificaciones de pedido listo para recoger</li>
+          <li>Sin comisiones de DoorDash ni Uber Eats</li>
+        </ul>
+        <div class="svc-price">desde $495 <small>· pago único</small></div>
+      </div>
+      <div class="svc">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        </div>
+        <h3>Citas y reservas automáticas</h3>
+        <p>Para salones, barberías, consultorios, mecánicos. Sus clientes reservan solos, a cualquier hora. El sistema les recuerda su cita y usted reduce los "no-shows".</p>
+        <ul>
+          <li>Calendario de reservas 24/7</li>
+          <li>Recordatorios automáticos por texto</li>
+          <li>Lista de espera y cancelaciones</li>
+          <li>Vista del día para usted y sus empleados</li>
+        </ul>
+        <div class="svc-price">desde $395 <small>· pago único</small></div>
+      </div>
+      <div class="svc">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 11h2"/></svg>
+        </div>
+        <h3>Facturas, recibos e inventario</h3>
+        <p>Automatice el papeleo: facturas que se generan solas, recibos por correo o texto, y control simple de lo que entra y sale de su negocio.</p>
+        <ul>
+          <li>Facturas automáticas con su logo</li>
+          <li>Registro de clientes y pagos</li>
+          <li>Reporte de ventas del día, semana y mes</li>
+          <li>Adiós al cuaderno y al Excel</li>
+        </ul>
+        <div class="svc-price">desde $395 <small>· pago único</small></div>
+      </div>
+      <div class="svc">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+        <h3>Página web profesional</h3>
+        <p>Para que lo encuentren en Google: su menú o servicios, horario, ubicación con mapa, fotos y un botón para llamarlo directo.</p>
+        <ul>
+          <li>Diseño a la medida con sus colores</li>
+          <li>Visible en Google Maps y búsquedas</li>
+          <li>Menú o catálogo fácil de actualizar</li>
+          <li>Botón de llamada directa</li>
+        </ul>
+        <div class="svc-price">desde $295 <small>· pago único</small></div>
+      </div>
+    </div>
+    <p style="margin-top:22px;font-size:.95rem;color:var(--ink-soft)">¿Necesita algo distinto? Un sistema a la medida de su negocio (envíos, multi-servicios, rentas, inventario). <b>La cotización es gratis y sin compromiso.</b></p>
+  </div>
+</section>
+
+<!-- ================= PROCESO ================= -->
+<section id="proceso" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Así de simple funciona</h2>
+      <p>Sin contratos eternos ni letras pequeñas. Tres pasos y su negocio trabaja mejor.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>Llamada gratis de 30 minutos</h3>
+        <p>Me cuenta cómo trabaja su negocio hoy. Yo le digo exactamente qué se puede automatizar y cuánto cuesta. Si no le conviene, se lo digo también.</p>
+      </div>
+      <div class="step">
+        <h3>Propuesta con precio fijo</h3>
+        <p>Recibe por escrito qué voy a construir, cuándo lo entrego y el precio total. Ese precio no cambia. 50% para empezar, 50% cuando esté funcionando.</p>
+      </div>
+      <div class="step">
+        <h3>Entrega y capacitación</h3>
+        <p>Le instalo todo, le enseño a usted y a sus empleados a usarlo en español, y tiene 30 días de ajustes incluidos. Después, soporte opcional desde $75/mes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CASOS ================= -->
+<section id="casos">
+  <div class="wrap">
+    <div class="work">
+      <div class="sec-head">
+        <h2>Lo que puedo construir para usted</h2>
+        <p>Estos son ejemplos reales de sistemas que construyo para negocios como el suyo. En la llamada le puedo mostrar demos funcionando.</p>
+      </div>
+      <div class="work-grid">
+        <div class="work-item">
+          <span class="tag">Restaurantes</span>
+          <h3>Sistema completo de pedidos</h3>
+          <p>Menú digital + pedidos en línea + aviso al cocinar. El cliente ordena, la cocina ve el ticket, usted cobra. Sin comisiones por orden.</p>
+        </div>
+        <div class="work-item">
+          <span class="tag">Salones y barberías</span>
+          <h3>Agenda que se llena sola</h3>
+          <p>Reservas en línea las 24 horas, recordatorios automáticos por texto, y reporte de quién viene cada día.</p>
+        </div>
+        <div class="work-item">
+          <span class="tag">Servicios y contratistas</span>
+          <h3>Facturación y cotizaciones</h3>
+          <p>Cotizaciones profesionales en minutos, facturas automáticas con su logo, y control de quién le debe y cuánto.</p>
+        </div>
+        <div class="work-item">
+          <span class="tag">Tiendas y multi-servicios</span>
+          <h3>Control de ventas e inventario</h3>
+          <p>Registro de ventas del día, inventario básico, y reportes semanales directo a su correo. Todo desde el teléfono.</p>
+        </div>
+      </div>
+      <!-- TODO-CONTACTO 3: verificar que este enlace sigue siendo tu portafolio -->
+      <a class="work-link" href="https://rewired89.github.io/myWebsite_portfolio/" target="_blank" rel="noopener">Ver mis proyectos técnicos e ingeniería →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SOBRE MÍ ================= -->
+<section id="sobre" style="padding-top:0">
+  <div class="wrap about">
+    <div class="avatar">DS</div>
+    <div>
+      <h2>Hola, soy Dayana Sánchez</h2>
+      <p>Llevo 3 años construyendo aplicaciones y sistemas. Estudio ingeniería de software en Miami Dade College, lo que significa algo bueno para usted: tecnología actual y precios justos, no tarifas de agencia grande.</p>
+      <p>Trabajo directamente con cada cliente, en español, sin intermediarios. Cuando usted llama, habla con la persona que construye su sistema, no con un vendedor.</p>
+      <p class="faith">Mi promesa: si no le puedo ahorrar tiempo o dinero con lo que construyo, no se lo vendo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="preguntas" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Preguntas que me hacen siempre</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>¿Ya tengo página de Facebook, para qué necesito esto?</summary>
+        <p>Facebook les habla a sus clientes, pero no trabaja por usted: no toma pedidos, no agenda citas, no genera facturas. Un sistema propio sí. Además, muchos clientes buscan en Google, no en Facebook, y allí una página web propia pesa mucho más.</p>
+      </details>
+      <details>
+        <summary>¿Cuánto tarda mi sistema?</summary>
+        <p>Una página web: 1 a 2 semanas. Un sistema de pedidos o citas: 2 a 4 semanas. Algo a la medida se cotiza con fecha exacta en la propuesta escrita.</p>
+      </details>
+      <details>
+        <summary>¿Qué costos hay después de pagar el sistema?</summary>
+        <p>Solo lo básico: dominio y hosting, aproximadamente $10 a $25 al mes, a su nombre, así usted siempre es dueño de todo. Si quiere que yo mantenga y actualice el sistema, el soporte mensual empieza en $75/mes, pero es opcional.</p>
+      </details>
+      <details>
+        <summary>No soy bueno con la tecnología, ¿me va a servir?</summary>
+        <p>Precisamente para usted lo construyo. Todo se maneja desde el teléfono, en español, con botones simples. Le doy capacitación a usted y a sus empleados incluida en el precio, y en 30 días de ajustes respondo cualquier duda.</p>
+      </details>
+      <details>
+        <summary>¿Está lejos de mi negocio?</summary>
+        <p>No importa la ciudad. Todo el trabajo se hace por llamadas y videollamadas, y atiendo negocios en todo Estados Unidos. Si su negocio está en Orlando o el centro de la Florida, también puedo visitarlo en persona.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final">
+      <h2>Su negocio trabaja duro. Que su sistema trabaje por usted.</h2>
+      <p>Llámame y en 30 minutos le digo exactamente qué se puede automatizar en su negocio y cuánto costaría. Gratis, en español, sin compromiso.</p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <!-- TODO-CONTACTO 1 (repetido) -->
+        <a class="btn btn-lg" href="tel:+14075550123">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.35 1.78.66 2.62a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.46-1.23a2 2 0 0 1 2.11-.45c.84.31 1.72.54 2.62.66A2 2 0 0 1 22 16.92z"/></svg>
+          (407) 555-0123
+        </a>
+        <a class="btn btn-ghost btn-lg" href="mailto:hola@automatizatunegocio.net"> <!-- TODO-CONTACTO 2 (repetido) -->
+          ✉ Escríbeme un correo
+        </a>
+      </div>
+      <div class="contact-lines">
+        <a href="tel:+14075550123">(407) 555-0123</a><span>·</span><a href="mailto:hola@automatizatunegocio.net">hola@automatizatunegocio.net</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Automatiza Tu Negocio</b> · Apps y sistemas para negocios hispanos en todo Estados Unidos · © 2026<br>
+    <span style="font-size:.8rem">Hecho a mano, sin plantillas. Igual que su negocio merece.</span>
+  </div>
+</footer>
+
+</body>
+</html>
