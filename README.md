@@ -1,39 +1,28 @@
-# Automatiza Tu Negocio — Landing Page
+# Automatiza Tu Negocio — Sitio Web
 
-Landing page en español para vender apps y sistemas de automatización a negocios hispanos en EE.UU.
+Live: https://rewired89.github.io/automatiza-tu-negocio/
 
-Un solo archivo: **`index.html`** — sin build, sin dependencias. Ábrelo en VSCode, edita, y mira cambios abriéndolo en el navegador.
+Sitio blanco, ES primero con botón EN (arriba a la derecha). Un solo `index.html`,
+sin build. Secciones:
 
-## Antes de publicar (obligatorio)
+- **Hero + demo** — la demo del restaurante vive en `demos/restaurante/`
+- **Elige tu estilo** (`#estilos`) — 7 referencias visuales en `assets/style/`;
+  el cliente toca una, el resumen se llena solo
+- **Diseña tu estilo** (`#disenar`) — 9 paletas (5 comunes en gastronomía +
+  4 diferentes), se editan en el array `PALETTES` del `<script>`
+- **Experiencias** (`#experiencias`) — 2 referencias premium en `assets/experience/`
+- **Solicitud** (`#pedido`) — formulario que arma un correo con todo lo elegido
 
-Busca `TODO-CONTACTO` en `index.html` y reemplaza:
+## Editar
 
-1. `(407) 555-0123` → tu número real de Google Voice (en el texto visible **y** en los `href="tel:+1..."`)
-2. `hola@automatizatunegocio.net` → tu correo real (texto **y** `href="mailto:"`)
-3. El link del portafolio técnico en la sección "Casos" si cambia de URL
+- Precios: busca `$495` en `index.html` (hero + mailto)
+- Paletas: array `PALETTES` al final del archivo (nombre ES/EN + colores hex)
+- Referencias de estilo: reemplaza archivos en `assets/style/` y el texto de
+  cada `.style-card`
+- Contacto real: busca `TODO-CONTACTO` — el correo aparece en mailto y footer.
+  **El correo actual es marcador de posición.**
 
-## Ajustes comunes
+## Nota honesta
 
-- **Precios**: busca `desde $` — hay 4 servicios + la tarjeta del hero. Cambia los números a los tuyos.
-- **Servicios**: cada servicio es un `<div class="svc">` en `#servicios`. Copia/pega un bloque para añadir uno nuevo.
-- **Testimonios reales**: cuando tengas clientes, añade una sección después de `#sobre` con sus citas (nombre + negocio, con permiso escrito).
-- **Colores**: todo está en `:root` arriba del `<style>` (`--accent`, `--teal`, `--bg`).
-
-## Publicar gratis en GitHub Pages
-
-```bash
-# En Settings > Pages de este repo: Source = Deploy from a branch, Branch = main, / (root)
-# Luego con dominio propio (automatizatunegocio.net):
-# 1. Crea un archivo llamado CNAME con solo esta línea:
-automatizatunegocio.net
-# 2. En tu registrador (Namecheap/Cloudflare), apunta el dominio a GitHub:
-#    A records -> 185.199.108.153 / .109.153 / .110.153 / .111.153
-#    CNAME www -> rewired89.github.io
-```
-
-Sin dominio todavía, la URL gratis será `https://rewired89.github.io/<nombre-del-repo>/`.
-
-## Reglas de trabajo
-
-- Commit y push directo a `main`, sin branches extra (igual que el portafolio).
-- No inventar testimonios ni resultados: nada de números o clientes que no existen.
+Las imágenes de `assets/` son referencias de estilo de Pinterest. El sitio lo
+dice explícitamente al cliente; no las uses como si fueran trabajo propio.
