@@ -2,7 +2,7 @@
 
 Demo en vivo del producto "Pedidos en línea" (desde $495) de Automatiza Tu Negocio.
 
-**Live:** https://rewired89.github.io/demo-restaurante/
+**Live:** https://rewired89.github.io/automatiza-tu-negocio/demos/restaurante/
 
 Restaurant ficticio "La Sazón Latina": menú con fotos, carrito, checkout con
 confirmación, toggle ES/EN, sección de info. Todo client-side, un solo
